@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیکسل‌نیوز | دنیای گیم و تکنولوژی</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0a1f;--panel:#19143a;--ink:#f1eeff;--muted:#a9a2d0;--cyan:#22e4ff;--pink:#ff2e93;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);line-height:1.9;background:var(--bg) linear-gradient(#22e4ff0d 1px,transparent 1px) 0 0/100% 32px}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}
+.bar{position:sticky;top:0;z-index:2;background:#0d0a1fee;border-bottom:2px solid var(--pink);box-shadow:0 0 18px #ff2e9366;padding:8px 0}
+.logo{font:2rem Lalezar,Tahoma;color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+button{font:inherit;cursor:pointer;white-space:nowrap;border:0;background:var(--panel);color:var(--ink);padding:4px 18px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+button[aria-pressed=true],button:hover{background:var(--cyan);color:var(--bg)}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:-4px}
+input{font:inherit;width:100%;margin:16px 0;padding:8px 14px;background:var(--panel);color:var(--ink);border:1px solid #22e4ff66}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+article{background:var(--panel);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));display:flex;flex-direction:column;border-top:3px solid var(--c)}
+.art{height:130px;background:radial-gradient(circle at 25% 30%,var(--c),transparent 65%),repeating-linear-gradient(135deg,#fff1 0 2px,transparent 2px 14px);background-size:cover;background-position:center}
+.body{padding:14px 18px 22px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;flex:1}
+h2{font:1.4rem/1.6 Lalezar,Tahoma}
+article:first-child{grid-column:1/-1}
+article:first-child .art{height:240px}
+article:first-child h2{font-size:clamp(1.8rem,6vw,3rem)}
+small{color:var(--c)}
+.body p{color:var(--muted);flex:1}
+dialog{margin:auto;width:min(620px,92vw);background:var(--panel);color:var(--ink);border:2px solid var(--cyan);box-shadow:0 0 30px #22e4ff55;padding:22px}
+dialog::backdrop{background:#000b}
+dialog p{margin:12px 0;white-space:pre-line}
+footer{text-align:center;color:var(--muted);padding:32px 0}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <div class="logo">پیکسل‌نیوز</div>
+  <nav id="tabs"></nav>
+</div></div>
+<div class="wrap">
+  <input id="search" type="search" placeholder="جستجو در خبرها" aria-label="جستجو">
+  <main id="list"></main>
+  <footer>پیکسل‌نیوز، پایگاه خبری گیمرها</footer>
+</div>
+<dialog id="modal">
+  <h2 id="mTitle"></h2>
+  <p id="mBody"></p>
+  <form method="dialog"><button>بستن</button></form>
+</dialog>
+<script>
+// خبرهای خودتان را اینجا اضافه کنید (خبر اول بزرگ نمایش داده می‌شود)
+// برای عکس: فایل را آپلود کنید و img:"photo.jpg" را به خبر اضافه کنید
+const news = [
+  {cat:"گیم", title:"خبر ویژهٔ گیم (نمونه)", date:"۱۴۰۵/۰۹/۲۵", summary:"خلاصهٔ کوتاه خبر اصلی سایت.", body:"متن کامل خبر را اینجا بنویسید."},
+  {cat:"پلی‌استیشن", title:"خبر پلی‌استیشن (نمونه)", date:"۱۴۰۵/۰۹/۲۴", summary:"خلاصهٔ کوتاه خبر.", body:"متن کامل خبر را اینجا بنویسید."},
+  {cat:"کامپیوتر", title:"خبر کامپیوتر (نمونه)", date:"۱۴۰۵/۰۹/۲۳", summary:"خلاصهٔ کوتاه خبر.", body:"متن کامل خبر را اینجا بنویسید."},
+  {cat:"موبایل", title:"خبر موبایل (نمونه)", date:"۱۴۰۵/۰۹/۲۲", summary:"خلاصهٔ کوتاه خبر.", body:"متن کامل خبر را اینجا بنویسید."}
+];
+const colors = {"گیم":"#ff2e93","پلی‌استیشن":"#4d7cff","کامپیوتر":"#2dffa8","موبایل":"#ffb020"};
+const $ = id => document.getElementById(id);
+let active = "همه";
+function el(tag, text, cls){
+  const e = document.createElement(tag);
+  if (text) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function render(){
+  const q = $("search").value.trim();
+  const items = news.filter(n => (active === "همه" || n.cat === active) && (n.title + n.summary + n.body).includes(q));
+  $("list").replaceChildren(...items.map(n => {
+    const a = el("article"), art = el("div", "", "art"), b = el("div", "", "body");
+    a.style.setProperty("--c", colors[n.cat]);
+    if (n.img) art.style.backgroundImage = `url("${n.img}")`;
+    const more = el("button", "ادامهٔ خبر");
+    more.onclick = () => { $("mTitle").textContent = n.title; $("mBody").textContent = n.body; $("modal").showModal(); };
+    b.append(el("small", n.cat + "، " + n.date), el("h2", n.title), el("p", n.summary), more);
+    a.append(art, b);
+    return a;
+  }));
+  if (!items.length) $("list").append(el("p", "خبری پیدا نشد. عبارت دیگری را جستجو کنید."));
+}
+["همه", ...Object.keys(colors)].forEach(c => {
+  const b = el("button", c);
+  b.setAttribute("aria-pressed", c === active);
+  b.onclick = () => {
+    active = c;
+    [...$("tabs").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+    render();
+  };
+  $("tabs").append(b);
+});
+$("search").oninput = render;
+render();
+</script>
+</body>
+</html>
