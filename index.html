@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پیکسل‌نیوز | دنیای گیم و تکنولوژی</title><meta name="description" content="پیکسل‌نیوز، تازه‌ترین اخبار بازی، پلی‌استیشن، کامپیوتر و موبایل؛ معرفی بازی‌ها و دنیای سخت‌افزار برای گیمرهای ایرانی.">
+<title>پیکسل‌نیوز | دنیای گیم و تکنولوژی</title>
+<meta name="description" content="پیکسل‌نیوز، تازه‌ترین اخبار بازی، پلی‌استیشن، کامپیوتر و موبایل؛ معرفی بازی‌ها و دنیای سخت‌افزار برای گیمرهای ایرانی.">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d0a1f;--panel:#19143a;--ink:#f1eeff;--muted:#a9a2d0;--cyan:#22e4ff;--pink:#ff2e93;color-scheme:dark}
@@ -52,12 +53,27 @@ footer{text-align:center;color:var(--muted);padding:32px 0}
 // خبرهای خودتان را اینجا اضافه کنید (خبر اول بزرگ نمایش داده می‌شود)
 // برای عکس: فایل را آپلود کنید و img:"photo.jpg" را به خبر اضافه کنید
 const news = [
-  {cat:"گیم", title:"خبر ویژهٔ گیم (نمونه)", date:"۱۴۰۵/۰۹/۲۵", summary:"خلاصهٔ کوتاه خبر اصلی سایت.", body:"متن کامل خبر را اینجا بنویسید."},
-  {cat:"پلی‌استیشن", title:"خبر پلی‌استیشن (نمونه)", date:"۱۴۰۵/۰۹/۲۴", summary:"خلاصهٔ کوتاه خبر.", body:"متن کامل خبر را اینجا بنویسید."},
-  {cat:"کامپیوتر", title:"خبر کامپیوتر (نمونه)", date:"۱۴۰۵/۰۹/۲۳", summary:"خلاصهٔ کوتاه خبر.", body:"متن کامل خبر را اینجا بنویسید."},
-  {cat:"موبایل", title:"خبر موبایل (نمونه)", date:"۱۴۰۵/۰۹/۲۲", summary:"خلاصهٔ کوتاه خبر.", body:"متن کامل خبر را اینجا بنویسید."}
+  {cat:"گیم", img:"https://commons.wikimedia.org/wiki/Special:FilePath/Xbox-360-Wired-Controller.jpg?width=600", title:"GTA VI بهترین بازی سال مراسم The Game Awards 2026 شد", date:"آذر ۱۴۰۵", summary:"ساختهٔ راک‌استار جایزهٔ اصلی مراسم را برد.", body:"بازی Grand Theft Auto VI که ۱۹ نوامبر منتشر شد، در The Game Awards 2026 عنوان بازی سال را گرفت و از ۹ نامزدی، ۸ جایزه برد.\n\nعکس: ویکی‌مدیا، Evan-Amos\nمنبع: ویکی‌پدیا"},
+  {cat:"پلی‌استیشن", img:"https://commons.wikimedia.org/wiki/Special:FilePath/Black_and_white_Playstation_5_base_edition_with_controller.png?width=600", title:"آپدیت امنیتی جدید PS5 منتشر شد", date:"۱۴۰۵/۰۹/۲۴", summary:"دومین به‌روزرسانی سیستم در ماه دسامبر.", body:"سونی نسخهٔ 26.08-14.42.00 را منتشر کرده است. در توضیحات رسمی فقط به رفع مشکلات امنیتی اشاره شده است.\n\nمنبع: PlayStation LifeStyle"},
+  {cat:"پلی‌استیشن", img:"https://commons.wikimedia.org/wiki/Special:FilePath/Black_and_white_Playstation_5_base_edition_with_controller.png?width=600", title:"Astro Bot به PS Plus Extra اضافه شد", date:"۱۴۰۵/۰۹/۲۴", summary:"سه بازی مهم برای مشترکان.", body:"از ۱۵ دسامبر بازی‌های Astro Bot، Dynasty Warriors: Origins و Mass Effect Legendary Edition به کاتالوگ PS Plus Extra اضافه شده‌اند.\n\nمنبع: ProvenGamer"},
+  {cat:"گیم", img:"https://commons.wikimedia.org/wiki/Special:FilePath/Xbox-s-controller.jpg?width=600", title:"نسخهٔ کامل Path of Exile 2 عرضه شد", date:"۱۴۰۵/۰۹/۲۰", summary:"پایان دوران دسترسی زودهنگام.", body:"این بازی نقش‌آفرینی در ۱۱ دسامبر با نسخهٔ 1.0 رایگان شد و دو پردهٔ پایانی داستان را اضافه کرد.\n\nعکس: ویکی‌مدیا، Evan-Amos\nمنبع: TalkEsport"},
+  {cat:"کامپیوتر", img:"https://commons.wikimedia.org/wiki/Special:FilePath/Xbox-One-Console-wController-FL.jpg?width=600", title:"اپ Xbox در ویندوز سریع‌تر شد", date:"۱۴۰۵/۰۹/۲۴", summary:"مایکروسافت برنامه را با زبان Rust بازنویسی کرده است.", body:"طبق گزارش، زمان اجرای برنامه به ۱٫۷ ثانیه رسیده و مصرف رم تا ۷۰ درصد کم شده است.\n\nعکس: ویکی‌مدیا، Evan-Amos\nمنبع: Tom's Hardware"},
+  {cat:"موبایل", img:"https://commons.wikimedia.org/wiki/Special:FilePath/16_GiB-DDR4-RAM-Riegel_RAM019FIX_Small_Crop_90_PCNT.png?width=600", title:"احتمال استفاده از حافظهٔ بازسازی‌شده در گوشی‌های ۲۰۲۷", date:"۱۴۰۵/۰۹/۲۴", summary:"راهی برای کاهش هزینهٔ تولید.", body:"بر اساس گزارش تحلیلگران، بیش از ۵۰ میلیون گوشی سال ۲۰۲۷ ممکن است حافظهٔ بازسازی‌شده داشته باشند. تحلیلگران خواستار اطلاع‌رسانی شفاف به خریداران هستند.\n\nعکس: ویکی‌مدیا، CC BY 4.0\nمنبع: TechRadar"},
+  {cat:"موبایل", img:"https://commons.wikimedia.org/wiki/Special:FilePath/Wiki_Smartphones.jpg?width=600", title:"بتای سوم One UI 9.5 برای Galaxy S26", date:"۱۴۰۵/۰۹/۲۴", summary:"تمرکز این نسخه روی رفع اشکال است.", body:"سامسونگ پایداری وای‌فای و بلوتوث، خطاهای دوربین و کنترل صدا را بهبود داده است.\n\nعکس: ویکی‌مدیا، Samsung Galaxy Note 10, CC BY-SA 4.0\nمنبع: SamMobile"}
 ];
 const colors = {"گیم":"#ff2e93","پلی‌استیشن":"#4d7cff","کامپیوتر":"#2dffa8","موبایل":"#ffb020"};
+// تصویرهای اختصاصی هر دسته (اگر خبر img داشته باشد، همان عکس نمایش داده می‌شود)
+const icons = {
+  "گیم":'<rect x="118" y="55" width="164" height="90" rx="42"/><path d="M148 100h36M166 82v36"/><circle cx="236" cy="90" r="7"/><circle cx="256" cy="110" r="7"/>',
+  "پلی‌استیشن":'<path d="M165 40q35 14 70 0l-8 120q-27-12-54 0zM155 172h90"/><path d="M200 60v80"/>',
+  "کامپیوتر":'<rect x="110" y="35" width="180" height="108" rx="8"/><path d="M200 143v27M160 172h80M140 70l24 18-24 18M178 110h36"/>',
+  "موبایل":'<rect x="162" y="25" width="76" height="150" rx="14"/><path d="M188 40h24M185 160h30M180 80h40M180 100h40M180 120h24"/>'
+};
+function artFor(cat){
+  const c = colors[cat];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200"><rect x="-400" width="1200" height="200" fill="#120e2e"/><circle cx="200" cy="100" r="95" fill="${c}" opacity=".18"/><path d="M-400 170H800M-400 186H800" stroke="${c}" opacity=".35"/><g fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${icons[cat]}</g></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
 const $ = id => document.getElementById(id);
 let active = "همه";
 function el(tag, text, cls){
@@ -72,7 +88,8 @@ function render(){
   $("list").replaceChildren(...items.map(n => {
     const a = el("article"), art = el("div", "", "art"), b = el("div", "", "body");
     a.style.setProperty("--c", colors[n.cat]);
-    if (n.img) art.style.backgroundImage = `url("${n.img}")`;
+    art.style.backgroundImage = n.img ? `url("${n.img}")` : artFor(n.cat);
+    if (n.img) { art.style.backgroundColor = "#fff"; art.style.backgroundSize = "contain"; art.style.backgroundRepeat = "no-repeat"; art.style.height = "220px"; }
     const more = el("button", "ادامهٔ خبر");
     more.onclick = () => { $("mTitle").textContent = n.title; $("mBody").textContent = n.body; $("modal").showModal(); };
     b.append(el("small", n.cat + "، " + n.date), el("h2", n.title), el("p", n.summary), more);
